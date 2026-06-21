@@ -1,22 +1,644 @@
 
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-<meta charset="UTF-8">
-<title>CBN website</title>
-    </head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio of Chinwoke Benjamin Nnopuechi, a UI/UX designer and front-end developer creating clean, user-focused digital experiences."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2307111f'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' font-size='24' font-family='Arial' font-weight='700' fill='%2361dafb'%3ECBN%3C/text%3E%3C/svg%3E"
+    />
+    <title>CBN Portfolio | UI/UX Designer & Front-End Developer</title>
+    <style>
+      :root {
+        --bg: #07111f;
+        --panel: rgba(10, 24, 43, 0.72);
+        --panel-strong: #0f1f35;
+        --line: rgba(161, 184, 218, 0.18);
+        --text: #e5eefc;
+        --muted: #9fb3d1;
+        --accent: #61dafb;
+        --accent-strong: #7c5cff;
+        --success: #62f2c1;
+        --shadow: 0 24px 80px rgba(3, 8, 20, 0.45);
+      }
 
-    <body>
-<h1>CBN PROTFOLIO</h1>
-<h2>I'm a web developer and a ui/ux designer</h2>
-<hr >
-<p></p>
-<a href="./public/about.html">About Me</a>
-<h2>some Project I have worked on</h2>
-    <p><a href="./public/movie-ranking.html">Movie Ranking Project</a></p><br>
-<img src="./assets/images/cbn movie project.png" width="300" alt="Image of the movie project"/>
-<p><a href="./public/birthday-invite.html">Birtday Project</a></p><br>
-    <p>  <img src="./assets/cbn birtday project.png" width="300" alt="Image of the birtday project" /></p
-<a href="./public/contact.html">Contact Me</a>
-    </body>
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, Arial, Helvetica, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(97, 218, 251, 0.16), transparent 30%),
+          radial-gradient(circle at 80% 0%, rgba(124, 92, 255, 0.18), transparent 25%),
+          linear-gradient(180deg, #040914 0%, #07111f 45%, #091728 100%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .page-shell {
+        width: min(1160px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(16px);
+        background: rgba(4, 9, 20, 0.7);
+        border-bottom: 1px solid rgba(161, 184, 218, 0.08);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 18px 0;
+      }
+
+      .brand {
+        font-size: 1.1rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+      }
+
+      .brand span {
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.25fr 0.95fr;
+        gap: 28px;
+        align-items: stretch;
+        padding: 64px 0 36px;
+      }
+
+      .hero-panel,
+      .spotlight-card,
+      .section-card,
+      .project-card,
+      .contact-card,
+      .mini-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-panel {
+        padding: 34px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(97, 218, 251, 0.08);
+        color: var(--success);
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+
+      .hero h1 {
+        margin: 22px 0 14px;
+        font-size: clamp(2.8rem, 5vw, 4.9rem);
+        line-height: 0.98;
+        letter-spacing: -0.05em;
+      }
+
+      .hero h1 span {
+        color: var(--accent);
+      }
+
+      .hero-copy {
+        max-width: 58ch;
+        color: var(--muted);
+        font-size: 1.06rem;
+        line-height: 1.75;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin: 30px 0;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 170px;
+        padding: 14px 20px;
+        border-radius: 999px;
+        font-weight: 700;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+        color: #03101c;
+      }
+
+      .button-secondary {
+        border: 1px solid rgba(161, 184, 218, 0.28);
+        color: var(--text);
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .mini-card {
+        padding: 18px;
+      }
+
+      .mini-card strong {
+        display: block;
+        font-size: 1.5rem;
+        margin-bottom: 8px;
+      }
+
+      .mini-card span {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .hero-side {
+        display: grid;
+        gap: 18px;
+      }
+
+      .spotlight-card {
+        padding: 28px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .spotlight-card::before {
+        content: "";
+        position: absolute;
+        inset: auto -40px -40px auto;
+        width: 180px;
+        height: 180px;
+        background: radial-gradient(circle, rgba(124, 92, 255, 0.45), transparent 68%);
+      }
+
+      .spotlight-card h2,
+      .section-heading h2,
+      .contact-card h2 {
+        margin: 0 0 12px;
+        font-size: 1.55rem;
+      }
+
+      .spotlight-card p,
+      .section-heading p,
+      .project-card p,
+      .contact-card p,
+      .timeline-item p {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .skill-list,
+      .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .skill-list span,
+      .tag-list span {
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(161, 184, 218, 0.18);
+        background: rgba(7, 17, 31, 0.6);
+        color: #dbeafe;
+        font-size: 0.9rem;
+      }
+
+      .section {
+        padding: 26px 0;
+      }
+
+      .section-card {
+        padding: 30px;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 22px;
+      }
+
+      .projects-grid,
+      .about-grid,
+      .contact-grid {
+        display: grid;
+        gap: 20px;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .project-card {
+        overflow: hidden;
+      }
+
+      .project-image {
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+      }
+
+      .project-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .project-fallback {
+        height: 100%;
+        padding: 28px;
+        background:
+          linear-gradient(135deg, rgba(97, 218, 251, 0.22), rgba(124, 92, 255, 0.35)),
+          #102038;
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+      }
+
+      .project-body {
+        padding: 24px;
+      }
+
+      .project-body h3 {
+        margin: 0 0 8px;
+        font-size: 1.3rem;
+      }
+
+      .project-link {
+        display: inline-flex;
+        margin-top: 18px;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .about-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 16px;
+      }
+
+      .timeline-item {
+        padding: 20px;
+        border-radius: 20px;
+        background: rgba(7, 17, 31, 0.75);
+        border: 1px solid rgba(161, 184, 218, 0.14);
+      }
+
+      .timeline-item strong {
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+
+      .contact-card {
+        padding: 28px;
+      }
+
+      .contact-list {
+        display: grid;
+        gap: 16px;
+        margin-top: 24px;
+      }
+
+      .contact-item {
+        padding: 18px;
+        border-radius: 18px;
+        background: rgba(7, 17, 31, 0.75);
+        border: 1px solid rgba(161, 184, 218, 0.14);
+      }
+
+      .contact-item small {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .footer {
+        padding: 18px 0 44px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      @media (max-width: 920px) {
+        .hero,
+        .projects-grid,
+        .about-grid,
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .section-heading {
+          align-items: start;
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .page-shell {
+          width: min(100% - 24px, 1160px);
+        }
+
+        .nav {
+          flex-direction: column;
+          align-items: start;
+        }
+
+        .hero-panel,
+        .spotlight-card,
+        .section-card,
+        .contact-card {
+          padding: 22px;
+        }
+
+        .hero-stats {
+          grid-template-columns: 1fr;
+        }
+
+        .button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="page-shell nav">
+        <a class="brand" href="#top">CB<span>N</span></a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-shell" id="top">
+      <section class="hero">
+        <div class="hero-panel">
+          <div class="eyebrow">Available for freelance and junior roles</div>
+          <h1>
+            I design <span>clear digital experiences</span> that feel modern,
+            intentional, and easy to use.
+          </h1>
+          <p class="hero-copy">
+            I am Chinwoke Benjamin Nnopuechi, a UI/UX designer and aspiring
+            front-end developer focused on turning ideas into polished products.
+            My work blends visual clarity, user-centered thinking, and a growing
+            front-end skill set to create interfaces people enjoy using.
+          </p>
+          <div class="cta-row">
+            <a class="button button-primary" href="#projects">View My Work</a>
+            <a class="button button-secondary" href="mailto:chinwokebenjamin@gmail.com">Hire Me</a>
+          </div>
+          <div class="hero-stats">
+            <div class="mini-card">
+              <strong>UI/UX</strong>
+              <span>Clean layouts, stronger flows, and product thinking.</span>
+            </div>
+            <div class="mini-card">
+              <strong>Front-End</strong>
+              <span>HTML, CSS, and interactive interfaces that feel alive.</span>
+            </div>
+            <div class="mini-card">
+              <strong>Growth</strong>
+              <span>Constantly learning, refining, and shipping better work.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <aside class="spotlight-card">
+            <h2>What makes my work different</h2>
+            <p>
+              I do not just make screens look attractive. I think about how a
+              user moves through an experience, what feels effortless, and how
+              visuals can build trust from the first glance.
+            </p>
+            <div class="skill-list">
+              <span>User Interface Design</span>
+              <span>Design Systems</span>
+              <span>Responsive Layouts</span>
+              <span>Usability Thinking</span>
+              <span>Web3 Curiosity</span>
+            </div>
+          </aside>
+
+          <aside class="spotlight-card">
+            <h2>Current focus</h2>
+            <p>
+              Building stronger front-end projects, improving design execution,
+              and creating portfolio pieces that feel premium and production
+              ready.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-card">
+          <div class="section-heading">
+            <div>
+              <h2>Selected Projects</h2>
+              <p>
+                A few practice builds that show how I communicate ideas, structure content,
+                and turn simple concepts into usable interfaces.
+              </p>
+            </div>
+          </div>
+
+          <div class="projects-grid">
+            <article class="project-card">
+              <div class="project-image">
+                <img
+                  src="./assets/images/cbn movie project.png"
+                  alt="Preview of the movie ranking project"
+                />
+              </div>
+              <div class="project-body">
+                <h3>Movie Ranking Project</h3>
+                <p>
+                  A simple content-focused page that highlights hierarchy,
+                  readability, and structured presentation.
+                </p>
+                <div class="tag-list">
+                  <span>HTML</span>
+                  <span>Content Layout</span>
+                  <span>Typography</span>
+                </div>
+                <a class="project-link" href="./public/movie-ranking.html">Open Project</a>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-image">
+                <div class="project-fallback">
+                  <p>Event landing concept</p>
+                  <h3>Birthday Invite Project</h3>
+                </div>
+              </div>
+              <div class="project-body">
+                <h3>Birthday Invite Project</h3>
+                <p>
+                  A playful invitation page designed to communicate event details
+                  clearly with a lightweight and friendly structure.
+                </p>
+                <div class="tag-list">
+                  <span>HTML</span>
+                  <span>Visual Messaging</span>
+                  <span>Page Structure</span>
+                </div>
+                <a class="project-link" href="./public/birthday-invite.html">Open Project</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="section-card about-grid">
+          <div>
+            <div class="section-heading">
+              <div>
+                <h2>About Me</h2>
+                <p>
+                  I care about clarity, consistency, and interfaces that feel
+                  effortless for real people.
+                </p>
+              </div>
+            </div>
+            <p class="hero-copy">
+              I am passionate about creating user-centered digital products that
+              balance beauty with usability. My background in UI/UX design helps
+              me approach problems visually and strategically, while my front-end
+              journey helps me understand how those ideas come to life on screen.
+            </p>
+            <p class="hero-copy">
+              Whether I am designing a mobile app, refining a website layout, or
+              exploring digital product opportunities, I aim to create work that
+              feels modern, intuitive, and memorable.
+            </p>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <strong>Design Mindset</strong>
+              <p>Every decision should support the user, not just decorate the interface.</p>
+            </div>
+            <div class="timeline-item">
+              <strong>Build Mindset</strong>
+              <p>Learning front-end development to bridge the gap between design and execution.</p>
+            </div>
+            <div class="timeline-item">
+              <strong>Career Direction</strong>
+              <p>Open to internships, freelance work, and junior roles in product teams.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h2>Let us build something meaningful</h2>
+            <p>
+              If you need a thoughtful designer, a motivated junior front-end
+              developer, or someone who can improve the visual direction of your
+              product, I would love to connect.
+            </p>
+            <div class="cta-row">
+              <a class="button button-primary" href="mailto:chinwokebenjamin@gmail.com">Send Email</a>
+              <a class="button button-secondary" href="tel:+2348153885547">Call Me</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <h2>Contact Details</h2>
+            <div class="contact-list">
+              <div class="contact-item">
+                <small>Email</small>
+                <a href="mailto:chinwokebenjamin@gmail.com">chinwokebenjamin@gmail.com</a>
+              </div>
+              <div class="contact-item">
+                <small>Phone</small>
+                <a href="tel:+2348153885547">+234 815 388 5547</a>
+              </div>
+              <div class="contact-item">
+                <small>Location</small>
+                <span>Port Harcourt, Rivers State, Nigeria</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-shell footer">
+      <p>Designed to leave a stronger first impression.</p>
+    </footer>
+  </body>
 </html>
